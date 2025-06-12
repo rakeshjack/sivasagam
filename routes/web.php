@@ -71,6 +71,13 @@ Route::group(['middleware' => 'auth'], function () {
 	Route::get('delete-category/{id}', [CategoryController::class,'destroy'])->name('delete-category.destroy');
 	Route::post('save-categories', [CategoryController::class, 'saveCategories'])->middleware('auth')->name('save-categories');
 	Route::get('view-category-image/{id}/{catImageId?}', [CategoryController::class,'viewCategoryImage'])->name('view-category-image.view');
+	Route::get('delete-category-image/{id}/{catImageId?}', [CategoryController::class,'destroyCategoryImage'])->name('delete-category-image.delete');
+
+	Route::get('add-category-children/{catImageId?}/{catChildId?}', [CategoryController::class,'addCategoryChildren'])->name('add-category-children.add');
+	Route::get('delete-category-children/{catImageId?}/{catChildId?}', [CategoryController::class,'deleteCategoryChildren'])->name('delete-category-children.delete');
+	Route::post('save-image-children', [CategoryController::class, 'saveImageChildren'])->name('save-image-children');
+
+
 	Route::post('save-temple', [CategoryController::class, 'saveTemple'])->name('save-temple');
 	Route::post('save-image-description', [CategoryController::class, 'saveImageDescription'])->name('save-image-description');
 	Route::get('user-profile', function () {

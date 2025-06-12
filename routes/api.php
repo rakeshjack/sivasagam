@@ -18,8 +18,8 @@ use App\Models\Categorie;
 */
 
 Route::get('categories', function() {
-    $categories = Categorie::with('catimages')->get();
-    return response()->json(['message' => 'devotional lists','user' =>$categories], 201);
+    $categories = Categorie::with('catimages.catChildren')->get();
+    return response()->json(['message' => 'devotional lists','categories' =>$categories], 201);
 });
 
 Route::middleware('auth:sanctum')->get('/user', function (Request $request) {

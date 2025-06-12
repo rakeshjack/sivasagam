@@ -3,7 +3,7 @@
     <!-- <x-navbars.sidebar activePage="user-management"></x-navbars.sidebar>
     <main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg ">
         Navbar -->
-        <x-navbars.navs.auth titlePage="User Management"></x-navbars.navs.auth>
+        <x-navbars.navs.auth titlePage="Category Management"></x-navbars.navs.auth>
         <!-- End Navbar -->
         <div class="container-fluid py-4">
             <div class="row">
@@ -63,8 +63,9 @@
                                                             </a>
                                                             @endforeach
                                                     @else
-                                                        <img src="{{ asset('assets') }}/img/team-2.jpg"
-                                                    class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                    <a href="{{ route('view-category-image.view',['id' => $category->id]) }}">
+                                                        <img src="{{ asset('assets') }}/img/team-2.jpg" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                    </a>
                                                     @endif
 
                                                     <!-- @if ($category->catimages->isNotEmpty())
@@ -84,7 +85,9 @@
                                             </td>
                                             <td>
                                                 <div class="d-flex flex-column justify-content-center">
-                                                    <h6 class="mb-0 text-sm">{{$category->name}}</h6>
+                                                    <a href="{{ route('view-category-image.view',['id' => $category->id]) }}">
+                                                        <h6 class="mb-0 text-sm">{{$category->name}}</h6>
+                                                    </a>
 
                                                 </div>
                                             </td>

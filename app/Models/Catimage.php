@@ -32,4 +32,8 @@ class Catimage extends Model
             $model->uuid = (string) Str::uuid();
         });
     }
+
+    public function catChildren() {
+        return $this->hasMany(CatChildrenImage::class, 'cat_image_id');
+    }
 }

@@ -2,7 +2,7 @@
 
     <!-- <x-navbars.sidebar activePage="user-management"></x-navbars.sidebar>
     <main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg ">
-        <!-- Navbar -->
+        Navbar -->
         <x-navbars.navs.auth titlePage="User Management"></x-navbars.navs.auth>
         <!-- End Navbar -->
         <div class="container-fluid py-4">
@@ -39,7 +39,7 @@
                                 
                                     <div class="mb-3 col-md-6">
                                         <label class="form-label">Image</label>
-                                        <input type="file" name="images[]" class="form-control border border-2 p-2" multiple required>
+                                        <input type="file" name="images[]" class="form-control border border-2 p-2" multiple>
                                     </div>
                                     
                                 </div>

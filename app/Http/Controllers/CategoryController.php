@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use Illuminate\Http\Request;
 use App\Models\Categorie;
 use App\Models\Catimage;
+use App\Models\CatChildrenImage;
 
 class CategoryController extends Controller {
 
@@ -87,7 +88,7 @@ class CategoryController extends Controller {
                 'path'        => $path,
             ]);
         }
-        return redirect()->route('user-management');
+        return redirect()->route('view-category-image.view',['id' => $catId,'catImageId' =>$catImageId]);
     }
 
     public function destroy($id) {
@@ -95,4 +96,72 @@ class CategoryController extends Controller {
         $resource->delete();
         return redirect()->route('user-management')->with('success', 'Resource deleted successfully.');
     }
+
+    public function destroyCategoryImage($id,$catImageId = null) {
+        $image = Catimage::where('category_id', $id)->first();
+        if ($image) {
+            $resource = Catimage::findOrFail($catImageId);
+            $resource->delete();
+            return redirect()->route('view-category-image.view',['id' => $id,'catImageId' =>$image->id])->with('success', 'Resource deleted successfully.');
+        } else {
+            return redirect()->route('user-management')->with('success', 'Resource deleted successfully.');
+        }
+    }
+
+    public function deleteCategoryChildren($catImageId,$catChildId = null) {
+        $image = CatChildrenImage::where('cat_image_id',$catImageId)->first();
+        if ($image) {
+            $resource = CatChildrenImage::findOrFail($catChildId);
+            $resource->delete();
+            return redirect()->route('add-category-children.add',['catImageId' => $catImageId])->with('success', 'Resource deleted successfully.');
+        } else {
+            return redirect()->route('user-management')->with('success', 'Resource deleted successfully.');
+        }
+    }
+
+    public function addCategoryChildren($catImageId = null,$catChildId = null) {
+        $image = Catimage::with('catChildren')->findOrFail($catImageId);
+        $category = Categorie::with('catimages')->findOrFail($image->category_id);
+        if($catChildId) {
+            //$catChildren = CatChildrenImage::where('cat_image_id', $catImageId)->first();    
+            $catChildren = CatChildrenImage::findOrFail($catChildId);
+        } else {
+            $catChildren="";
+        }
+        if($catChildren) {
+            return view('pages.laravel-examples.category-children',compact('category','catChildren','image'));
+        }
+        return view('pages.laravel-examples.category-children',compact('category','catChildren','image'));
+    }
+
+    public function saveImageChildren(Request $request) {
+        $catImageId = $request->catImageId;
+        $catChildren = $request->catChildren;
+        if ($request->hasFile('images') && $request->file('images')->isValid()) {
+            $path = $request->file('images')->store('images', 'public');
+        } else {
+            $path = "";
+        }
+        if($catChildren) {
+            $category = CatChildrenImage::findOrFail($request->catChildren);
+            $category->name =$request->name;
+            $category->description=$request->description;
+            $category->image_name= $path;
+            $category->address=$request->address;
+            $category->image_name= $path;
+            $category->path = $path;
+            $category->save();
+        } else {
+            CatChildrenImage::create([
+                'name' => $request->name,
+                'description' => $request->description,
+                'address' => $request->address,
+                'image_name'  =>  $path,
+                'cat_image_id' => $catImageId,
+                'path'        => $path,
+            ]);
+        }
+        return redirect()->route('add-category-children.add',['catImageId' => $catImageId,'catChildId' =>0])->with('success', 'Resource added successfully.');
+    }
+
 }
