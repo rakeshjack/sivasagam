@@ -44,9 +44,15 @@ class CategoryController extends Controller {
         $request->validate([
             'images.*' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
+
+        if ($request->hasFile('icon') && $request->file('icon')->isValid()) {
+            $iconPath = $request->file('icon')->store('images', 'public');
+        }
+
         $catId = Categorie::create([
             'name' =>$request->name,
-            'fullname' =>$request->name
+            'fullname' =>$request->name,
+            'icon' => $iconPath
         ]);
 
         if ($request->hasFile('images')) {
@@ -68,11 +74,17 @@ class CategoryController extends Controller {
         if ($request->hasFile('images') && $request->file('images')->isValid()) {
             $path = $request->file('images')->store('images', 'public');
         }
+        if ($request->hasFile('icon') && $request->file('icon')->isValid()) {
+            $iconPath = $request->file('icon')->store('images', 'public');
+        }
+        $postAddedDate = $request->postAddedDate ? $request->postAddedDate : null;
         if($catImageId) {
             $categoryImage = Catimage::findOrFail($catImageId);
             $categoryImage->name =$request->name;
             $categoryImage->description=$request->description;
             $categoryImage->address = $request->address;
+            $categoryImage->icon = $iconPath;
+            $categoryImage->postAddedDate = $postAddedDate;
             $categoryImage->category_id =$catId;
             if ($request->hasFile('images') && $request->file('images')->isValid()) {
                 $categoryImage->path = $path;
@@ -83,9 +95,11 @@ class CategoryController extends Controller {
                 'name' => $request->name,
                 'description' => $request->description,
                 'address' => $request->address,
-                'image_name'  => $path,
+                'postAddedDate' =>$postAddedDate,
+                'icon' =>$iconPath,
+                'image_name'  => isset($path) ? $path : "",
                 'category_id' => $catId,
-                'path'        => $path,
+                'path'        => isset($path) ? $path : "",
             ]);
         }
         return redirect()->route('view-category-image.view',['id' => $catId,'catImageId' =>$catImageId]);
@@ -99,10 +113,10 @@ class CategoryController extends Controller {
 
     public function destroyCategoryImage($id,$catImageId = null) {
         $image = Catimage::where('category_id', $id)->first();
+        $resource = Catimage::findOrFail($catImageId);
+        $resource->delete();
         if ($image) {
-            $resource = Catimage::findOrFail($catImageId);
-            $resource->delete();
-            return redirect()->route('view-category-image.view',['id' => $id,'catImageId' =>$image->id])->with('success', 'Resource deleted successfully.');
+            return redirect()->route('view-category-image.view',['id' => $id])->with('success', 'Resource deleted successfully.');
         } else {
             return redirect()->route('user-management')->with('success', 'Resource deleted successfully.');
         }

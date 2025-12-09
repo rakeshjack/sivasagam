@@ -26,7 +26,17 @@
                                     <p class='text-danger inputerror'>{{ $message }} </p>
                                     @enderror
                                     </div>
+
+                                    <div class="mb-3 col-md-6">
+                                        <label class="form-label">Post Date</label>
+                                        <input type="date" name="postAddedDate" class="form-control border border-2 p-2">
+                                    </div>
                                 
+                                    <div class="mb-3 col-md-6">
+                                        <label class="form-label">Icon</label>
+                                        <input type="file" name="icon" class="form-control border border-2 p-2">
+                                    </div>
+
                                     <div class="mb-3 col-md-6">
                                         <label class="form-label">Image</label>
                                         <input type="file" name="images[]" class="form-control border border-2 p-2" multiple>

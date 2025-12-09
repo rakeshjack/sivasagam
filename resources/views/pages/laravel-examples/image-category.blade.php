@@ -10,9 +10,9 @@
                 <div class="col-12">
                     <div class="card my-4">
                         <div class=" me-3 my-3 text-end">
-                            <a class="btn bg-gradient-dark mb-0" href="{{ route('add-category-children.add',['catImageId' => $image ? $image->id : null]) }}"><i
+                            <!-- <a class="btn bg-gradient-dark mb-0" href="{{ route('add-category-children.add',['catImageId' => $image ? $image->id : null]) }}"><i
                                     class="material-icons text-sm">add</i>&nbsp;&nbsp;Add 
-                                Child Category</a>
+                                Child Category</a> -->
                             <a class="btn bg-gradient-dark mb-0" href="{{ route('view-category-image.view',['id' => $category->id]) }}"><i
                                     class="material-icons text-sm">add</i>&nbsp;&nbsp;Add 
                                 Sub-Category</a>
@@ -46,13 +46,23 @@
                                             <p class='text-danger inputerror'>{{ $message }} </p>
                                          @enderror
                                     </div>
+
+                                     <div class="mb-3 col-md-6">
+                                        <label class="form-label">Post Date</label>
+                                        <input type="date" name="postAddedDate" class="form-control border border-2 p-2">
+                                    </div>
+                                    
+                                      <div class="mb-3 col-md-6">
+                                        <label class="form-label">Icon</label>
+                                        <input type="file" name="icon" class="form-control border border-2 p-2">
+                                        <img src="{{ asset('storage/' . $image?->icon) }}" class="avatar avatar-sm me-3 border-radius-lg" alt="category icon">
+                                    </div>
                                 
                                     <div class="mb-3 col-md-6">
                                         <label class="form-label">Image</label>
                                         <input type="file" name="images" class="form-control border border-2 p-2"><br/>
                                         <a href="{{ route('view-category-image.view',['id' => $category->id, 'catImageId' => $image?->id]) }}">
-                                            <!-- <img src="{{ asset('storage/' . $image?->path) }}" class="avatar avatar-sm me-3 border-radius-lg" alt="category image">
-                                             -->
+                                            <img src="{{ asset('storage/' . $image?->path) }}" class="avatar avatar-sm me-3 border-radius-lg" alt="category image">
                                             @if($image && $image->path != NULL)
                                             <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="category image">
                                             @endif
@@ -103,8 +113,9 @@
                                             </td>
                                              <td>
                                                 <div class="d-flex flex-column justify-content-center">
-                                                    <h6 class="mb-0 text-sm">{{$image->name}}</h6>
-
+                                                    <a href="{{ route('add-category-children.add',['catImageId' => $image->id]) }}">
+                                                        <h6 class="mb-0 text-sm">{{$image->name}}</h6>
+                                                    </a>
                                                 </div>
                                             </td>
                                             <td class="align-middle">
@@ -122,7 +133,7 @@
                                             </td>
                                         </tr>
                                         @empty
-                                            <li>No categories available.</li>
+                                            <li>No sub - categories available.</li>
                                         @endforelse
                                     </tbody>
                                 </table>

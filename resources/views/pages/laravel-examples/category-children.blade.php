@@ -13,9 +13,9 @@
                             <a class="btn bg-gradient-dark mb-0" href="{{ route('add-category-children.add',['catImageId'=>$image->id]) }}"><i
                                     class="material-icons text-sm">add</i>&nbsp;&nbsp;Add 
                                 Child Category</a>
-                            <a class="btn bg-gradient-dark mb-0" href="{{ route('view-category-image.view',['id' => $category->id]) }}"><i
+                            <!-- <a class="btn bg-gradient-dark mb-0" href="{{ route('view-category-image.view',['id' => $category->id]) }}"><i
                                     class="material-icons text-sm">add</i>&nbsp;&nbsp;Add 
-                                Sub-Category</a>
+                                Sub-Category</a> -->
                         </div>
                         <div class="card-body px-0 pb-2" style="margin:2%">
                             <form method='POST' action="{{ route('save-image-children') }}" enctype="multipart/form-data">

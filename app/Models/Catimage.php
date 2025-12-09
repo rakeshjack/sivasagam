@@ -19,6 +19,8 @@ class Catimage extends Model
         'name',
         'description',
         'address',
+        'postAddedDate',
+        'icon',
         'image_name',
         'category_id',
         'path'

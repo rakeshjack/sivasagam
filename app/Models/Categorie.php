@@ -11,7 +11,8 @@ class Categorie extends Model {
     protected $fillable = [
         'uuid',
         'name',
-        'fullname'
+        'fullname',
+        'icon'
     ];
 
     protected static function boot() {
@@ -23,7 +24,13 @@ class Categorie extends Model {
     }
 
     public function catimages() {
-        return $this->hasMany(Catimage::class, 'category_id');
+        return $this->hasMany(Catimage::class, 'category_id')->orderByRaw("
+            CASE 
+                WHEN postAddedDate < CURDATE() THEN 1 
+                ELSE 0 
+            END ASC
+        ")
+        ->orderBy('postAddedDate', 'asc');
     }
 
 }
