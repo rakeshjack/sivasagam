@@ -1,6 +1,6 @@
 <x-layout bodyClass="g-sidenav-show  bg-gray-200">
 
-    <!-- <x-navbars.sidebar activePage="user-management"></x-navbars.sidebar>
+    <!-- <x-navbars.sidebar activePage="category-management"></x-navbars.sidebar>
     <main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg ">
         Navbar -->
         <x-navbars.navs.auth titlePage="Category Management"></x-navbars.navs.auth>
@@ -39,6 +39,9 @@
                                             <th
                                                 class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">
                                                 NAME</th>
+                                            <th
+                                                class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">
+                                                STATUS</th>
                                             <th class="text-secondary opacity-7"></th>
                                         </tr>
                                     </thead>
@@ -59,7 +62,10 @@
                                                     @if ($category->catimages->isNotEmpty())
                                                             @foreach ($category->catimages as $image)
                                                             <a href="{{ route('view-category-image.view',['id' => $category->id, 'catImageId' => $image->id]) }}">
-                                                                <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                                <!-- PRODUCTION -->
+                                                                <!-- <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1"> -->
+                                                                 <!-- LOCAL -->
+                                                                 <img src="{{ config('app.url_dev').'/storage/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
                                                             </a>
                                                             @endforeach
                                                     @else
@@ -67,28 +73,25 @@
                                                         <img src="{{ asset('assets') }}/img/team-2.jpg" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
                                                     </a>
                                                     @endif
-
-                                                    <!-- @if ($category->catimages->isNotEmpty())
-                                                                @foreach ($category->catimages as $image)
-                                                                    <a href="{{ route('view-category-image.view',['id' => $category->id, 'catImageId' => $image->id]) }}">
-                                                                        <img src="{{ asset('storage/' . $image->path) }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
-                                                                    </a>
-                                                                @endforeach
-                                                        @else
-                                                            <img src="{{ asset('assets') }}/img/team-2.jpg"
-                                                        class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
-                                                        @endif -->
-
                                                     </div>
 
                                                 </div>
                                             </td>
                                             <td>
                                                 <div class="d-flex flex-column justify-content-center">
+                                                    @if(!empty($category->icon))
+                                                        <img src="{{ config('app.url_dev').'/storage/'.$category->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                    @endif
                                                     <a href="{{ route('view-category-image.view',['id' => $category->id]) }}">
                                                         <h6 class="mb-0 text-sm">{{$category->name}}</h6>
                                                     </a>
 
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" {{$category->status=='active' ? "checked": ""}}>
+                                                    <label class="form-check-label" for="flexSwitchCheckChecked">{{$category->status}}</label>
                                                 </div>
                                             </td>
                                             <td class="align-middle">
@@ -118,5 +121,4 @@
             <x-footers.auth></x-footers.auth>
         </div>
     </main>
-
-<!-- </x-layout> -->
+</x-layout>

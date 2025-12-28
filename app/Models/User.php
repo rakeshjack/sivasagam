@@ -25,8 +25,13 @@ class User extends Authenticatable
         'location',
         'phone',
         'about',
-        'password_confirmation'
+        'password_confirmation',
+        'status'
     ];
+
+    public function isAdmin() {
+        return $this->role === 'admin';
+    }
 
     /**
      * The attributes that should be hidden for serialization.

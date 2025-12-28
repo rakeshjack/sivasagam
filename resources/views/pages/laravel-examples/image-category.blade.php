@@ -1,6 +1,6 @@
 <x-layout bodyClass="g-sidenav-show  bg-gray-200">
 
-    <!-- <x-navbars.sidebar activePage="user-management"></x-navbars.sidebar>
+    <!-- <x-navbars.sidebar activePage="category-management"></x-navbars.sidebar>
     <main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg ">
     Navbar -->
         <x-navbars.navs.auth titlePage="Sub Category"></x-navbars.navs.auth>
@@ -10,12 +10,10 @@
                 <div class="col-12">
                     <div class="card my-4">
                         <div class=" me-3 my-3 text-end">
-                            <!-- <a class="btn bg-gradient-dark mb-0" href="{{ route('add-category-children.add',['catImageId' => $image ? $image->id : null]) }}"><i
-                                    class="material-icons text-sm">add</i>&nbsp;&nbsp;Add 
-                                Child Category</a> -->
+                            @if(!$image)
                             <a class="btn bg-gradient-dark mb-0" href="{{ route('view-category-image.view',['id' => $category->id]) }}"><i
-                                    class="material-icons text-sm">add</i>&nbsp;&nbsp;Add 
-                                Sub-Category</a>
+                                    class="material-icons text-sm">add</i>&nbsp;&nbsp;Add Sub-Category</a>
+                            @endif
                         </div>
                         <div class="card-body px-0 pb-2" style="margin:2%">
                             <form method='POST' action="{{ route('save-image-description') }}" enctype="multipart/form-data">
@@ -55,21 +53,38 @@
                                       <div class="mb-3 col-md-6">
                                         <label class="form-label">Icon</label>
                                         <input type="file" name="icon" class="form-control border border-2 p-2">
-                                        <img src="{{ asset('storage/' . $image?->icon) }}" class="avatar avatar-sm me-3 border-radius-lg" alt="category icon">
+                                        <br/>
+                                        @if(!empty($image->icon))
+                                        <!-- PRODUCTION -->
+                                        <!-- <img src="{{ config('app.url_dev').'/storage/'.$image->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1"> -->
+                                            <!-- LOCAL -->
+                                            <img src="{{ config('app.url_dev').'/storage/'.$image->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                        @endif
                                     </div>
                                 
                                     <div class="mb-3 col-md-6">
                                         <label class="form-label">Image</label>
                                         <input type="file" name="images" class="form-control border border-2 p-2"><br/>
                                         <a href="{{ route('view-category-image.view',['id' => $category->id, 'catImageId' => $image?->id]) }}">
-                                            <img src="{{ asset('storage/' . $image?->path) }}" class="avatar avatar-sm me-3 border-radius-lg" alt="category image">
                                             @if($image && $image->path != NULL)
-                                            <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="category image">
+                                                <!-- PRODUCTION -->
+                                                <!-- <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="category image"> -->
+                                                <!-- LOCAL -->
+                                                <img src="{{ config('app.url_dev').'/storage/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="category image">
                                             @endif
                                         </a>
                                     </div>
+
+                                    <div class="mb-3 col-md-6">
+                                        <label class="form-label" style="margin-top: 2.5%;"></label>
+                                        <select name="status" class="form-control border border-2 p-2 form-select" aria-label="Default select example">
+                                            <option value="active" {{$image?->status=='active' ?  'selected' : ''}}>Active</option>
+                                            <option value="inactive" {{$image?->status=='inactive' ?  'selected' : ''}}>InActive</option>
+                                        </select>
+                                    </div>
+
                                 </div><br/>
-                                <button type="submit" class="btn bg-gradient-dark">Submit</button>
+                                <button type="submit" class="btn bg-gradient-dark"> {{$image ? "Update Sub-Category" : "Submit"}}</button>
                             </form>
                         </div>
                         <div class="card-body px-0 pb-2" style="margin:2%">
@@ -86,6 +101,10 @@
                                             <th
                                                 class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">
                                                 NAME</th>
+                                            <th
+                                                class="text-uppercase text-secondary text-xxs font-weight-bolder opacity-7 ps-2">
+                                                STATUS</th>
+
                                             <th class="text-secondary opacity-7">Action</th>
                                         </tr>
                                     </thead>
@@ -103,7 +122,10 @@
                                                 <div class="d-flex px-2 py-1">
                                                     <div class="d-flex flex-column justify-content-center">
                                                         @if ($image->path != NULL)
-                                                        <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                        <!-- PRODUCTION -->
+                                                        <!-- <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1"> -->
+                                                        <!-- LOCAL -->
+                                                        <img src="{{ config('app.url_dev').'/storage/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
                                                         @else
                                                         <img src="{{ asset('assets') }}/img/team-2.jpg"
                                                         class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
@@ -113,9 +135,24 @@
                                             </td>
                                              <td>
                                                 <div class="d-flex flex-column justify-content-center">
+                                                    @if ($image->icon != NULL)
+                                                        <!-- PRODUCTION -->
+                                                        <!-- <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1"> -->
+                                                        <!-- LOCAL -->
+                                                        <img src="{{ config('app.url_dev').'/storage/'.$image->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                        @else
+                                                        <img src="{{ asset('assets') }}/img/team-2.jpg"
+                                                        class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                        @endif
                                                     <a href="{{ route('add-category-children.add',['catImageId' => $image->id]) }}">
                                                         <h6 class="mb-0 text-sm">{{$image->name}}</h6>
                                                     </a>
+                                                </div>
+                                            </td>
+                                            <td>
+                                                <div class="form-check form-switch">
+                                                    <input class="form-check-input" type="checkbox" id="flexSwitchCheckChecked" {{$image->status=='active' ? "checked": ""}}>
+                                                    <label class="form-check-label" for="flexSwitchCheckChecked">{{$image->status}}</label>
                                                 </div>
                                             </td>
                                             <td class="align-middle">
@@ -144,5 +181,4 @@
             <x-footers.auth></x-footers.auth>
         </div>
     </main>
-
-<!-- </x-layout> -->
+ </x-layout>

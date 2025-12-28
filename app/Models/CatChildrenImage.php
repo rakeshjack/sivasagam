@@ -21,7 +21,8 @@ class CatChildrenImage extends Model
         'address',
         'image_name',
         'cat_image_id',
-        'path'
+        'path',
+        'status'
     ];
 
     protected static function boot() {

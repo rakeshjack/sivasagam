@@ -58,7 +58,8 @@ return [
     'url' => env('APP_URL', 'http://localhost'),
 
     'asset_url' => env('ASSET_URL'),
-    'url_dev' => env('APP_URL_DEV', 'https://sivavasagam.com/sivasadmin'),
+    ## 'url_dev' => env('APP_URL_DEV', 'https://sivavasagam.com/sivasadmin'),
+    'url_dev' => env('APP_URL_DEV', 'http://127.0.0.1:8000'),
 
     /*
     |--------------------------------------------------------------------------

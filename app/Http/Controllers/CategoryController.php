@@ -12,9 +12,21 @@ class CategoryController extends Controller {
     public function category() {
         return view('pages.laravel-examples.add-category');
     }
+    
     public function createCategory() {
-        $categories = Categorie::with('catimages')->get();
-		return view('pages.laravel-examples.user-management',compact('categories'));
+        $user = auth()->user();
+        //dd($user);           // Full user object
+        //dd($user->role);     // User role only
+        //dd(auth()->id());    // User ID
+
+         $categories = Categorie::when(!auth()->user()->isAdmin(), function ($q) {
+            $q->where('user_id', auth()->id());
+        })
+        ->with([
+            'catimages' => fn ($q) => $q->where('status', 'active')
+        ])
+        ->get();
+		return view('pages.laravel-examples.dashboard-categories',compact('categories'));
 	}
 
     public function updateCategory($id) {
@@ -23,11 +35,29 @@ class CategoryController extends Controller {
     }
 
     public function saveCategories(Request $request) {
+        $iconPath = "";
+        if ($request->hasFile('icon') && $request->file('icon')->isValid()) {
+            $iconPath = $request->file('icon')->store('images', 'public');
+        }
         $category = Categorie::findOrFail($request->categoryid);
         $category->name =$request->name;
         $category->fullname=$request->fullname;
+        $category->status=$request->status;
+        if(!empty($iconPath)) {
+            $category->icon=$iconPath;
+        }
         $category->save();
-        return redirect()->route('user-management');
+        if ($request->hasFile('images')) {
+            foreach ($request->file('images') as $image) {
+                $path = $image->store('images', 'public');
+                Catimage::create([
+                    'image_name' =>$path,
+                    'category_id' =>$category->id,
+                    'path' => $path,
+                ]);
+            }
+        }
+        return redirect()->route('category-management');
     }
 
     public function viewCategoryImage($id,$catImageId = null) {
@@ -41,6 +71,7 @@ class CategoryController extends Controller {
     }
 
     public function saveTemple(Request $request) {
+        $iconPath = "";
         $request->validate([
             'images.*' => 'required|image|mimes:jpeg,png,jpg,gif|max:2048',
         ]);
@@ -52,7 +83,9 @@ class CategoryController extends Controller {
         $catId = Categorie::create([
             'name' =>$request->name,
             'fullname' =>$request->name,
-            'icon' => $iconPath
+            'icon' => $iconPath,
+            'user_id' => auth()->id(),
+            'status' => $request->status
         ]);
 
         if ($request->hasFile('images')) {
@@ -65,12 +98,13 @@ class CategoryController extends Controller {
                 ]);
             }
         }
-        return redirect()->route('user-management');
+        return redirect()->route('category-management');
     }
 
     public function saveImageDescription(Request $request) {
         $catImageId = $request->catImageId;
         $catId = $request->catId;
+        $iconPath="";
         if ($request->hasFile('images') && $request->file('images')->isValid()) {
             $path = $request->file('images')->store('images', 'public');
         }
@@ -83,7 +117,10 @@ class CategoryController extends Controller {
             $categoryImage->name =$request->name;
             $categoryImage->description=$request->description;
             $categoryImage->address = $request->address;
-            $categoryImage->icon = $iconPath;
+            $categoryImage->status = $request->status;
+            if ($request->hasFile('icon') && $request->file('icon')->isValid()) {
+                $categoryImage->icon = $iconPath;
+            }
             $categoryImage->postAddedDate = $postAddedDate;
             $categoryImage->category_id =$catId;
             if ($request->hasFile('images') && $request->file('images')->isValid()) {
@@ -95,6 +132,7 @@ class CategoryController extends Controller {
                 'name' => $request->name,
                 'description' => $request->description,
                 'address' => $request->address,
+                'status' => $request->status,
                 'postAddedDate' =>$postAddedDate,
                 'icon' =>$iconPath,
                 'image_name'  => isset($path) ? $path : "",
@@ -102,13 +140,13 @@ class CategoryController extends Controller {
                 'path'        => isset($path) ? $path : "",
             ]);
         }
-        return redirect()->route('view-category-image.view',['id' => $catId,'catImageId' =>$catImageId]);
+        return redirect()->route('view-category-image.view',['id' => $catId]);
     }
 
     public function destroy($id) {
         $resource = Categorie::findOrFail($id);
         $resource->delete();
-        return redirect()->route('user-management')->with('success', 'Resource deleted successfully.');
+        return redirect()->route('category-management')->with('success', 'Resource deleted successfully.');
     }
 
     public function destroyCategoryImage($id,$catImageId = null) {
@@ -118,7 +156,7 @@ class CategoryController extends Controller {
         if ($image) {
             return redirect()->route('view-category-image.view',['id' => $id])->with('success', 'Resource deleted successfully.');
         } else {
-            return redirect()->route('user-management')->with('success', 'Resource deleted successfully.');
+            return redirect()->route('category-management')->with('success', 'Resource deleted successfully.');
         }
     }
 
@@ -129,7 +167,7 @@ class CategoryController extends Controller {
             $resource->delete();
             return redirect()->route('add-category-children.add',['catImageId' => $catImageId])->with('success', 'Resource deleted successfully.');
         } else {
-            return redirect()->route('user-management')->with('success', 'Resource deleted successfully.');
+            return redirect()->route('category-management')->with('success', 'Resource deleted successfully.');
         }
     }
 
@@ -163,6 +201,7 @@ class CategoryController extends Controller {
             $category->image_name= $path;
             $category->address=$request->address;
             $category->image_name= $path;
+            $category->status= $request->status;
             $category->path = $path;
             $category->save();
         } else {
@@ -173,9 +212,11 @@ class CategoryController extends Controller {
                 'image_name'  =>  $path,
                 'cat_image_id' => $catImageId,
                 'path'        => $path,
+                'status' => $request->status
             ]);
         }
-        return redirect()->route('add-category-children.add',['catImageId' => $catImageId,'catChildId' =>0])->with('success', 'Resource added successfully.');
+        return redirect()->route('add-category-children.add',['catImageId' => $catImageId])->with('success', 'Resource added successfully.');
     }
+
 
 }

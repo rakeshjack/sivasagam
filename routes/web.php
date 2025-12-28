@@ -65,7 +65,7 @@ Route::group(['middleware' => 'auth'], function () {
 	Route::get('static-sign-up', function () {
 		return view('pages.static-sign-up');
 	})->name('static-sign-up');
-	Route::get('user-management', [CategoryController::class,'createCategory'])->name('user-management');
+	Route::get('category-management', [CategoryController::class,'createCategory'])->name('category-management');
 	Route::get('add-category', [CategoryController::class, 'category'])->name('add-category');
 	Route::get('update-category/{id}', [CategoryController::class,'updateCategory'])->name('update-category.view');
 	Route::get('delete-category/{id}', [CategoryController::class,'destroy'])->name('delete-category.destroy');

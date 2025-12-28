@@ -1,9 +1,9 @@
 <x-layout bodyClass="g-sidenav-show  bg-gray-200">
 
-    <!-- <x-navbars.sidebar activePage="user-management"></x-navbars.sidebar>
+    <!-- <x-navbars.sidebar activePage="category-management"></x-navbars.sidebar>
     <main class="main-content position-relative max-height-vh-100 h-100 border-radius-lg ">
         Navbar -->
-        <x-navbars.navs.auth titlePage="User Management"></x-navbars.navs.auth>
+        <x-navbars.navs.auth titlePage="Category Management"></x-navbars.navs.auth>
         <!-- End Navbar -->
         <div class="container-fluid py-4">
             <div class="row">
@@ -21,8 +21,9 @@
                         </div> -->
                         <div class=" me-3 my-3 text-end">
                             <a class="btn bg-gradient-dark mb-0" href="{{ route('add-category') }}"><i
-                                    class="material-icons text-sm">add</i>&nbsp;&nbsp;Add New
-                                User</a>
+                                class="material-icons text-sm">add</i>&nbsp;&nbsp;
+                                Add New Category
+                            </a>
                         </div>
                         <div class="card-body px-0 pb-2" style="margin:2%">
                             <form method='POST' action="{{ route('save-temple') }}" enctype="multipart/form-data">
@@ -36,7 +37,6 @@
                                     <p class='text-danger inputerror'>{{ $message }} </p>
                                     @enderror
                                     </div>
-                                
                                     <div class="mb-3 col-md-6">
                                         <label class="form-label">Icon</label>
                                         <input type="file" name="icon" class="form-control border border-2 p-2">
@@ -45,6 +45,14 @@
                                     <div class="mb-3 col-md-6">
                                         <label class="form-label">Image</label>
                                         <input type="file" name="images[]" class="form-control border border-2 p-2" multiple>
+                                    </div>
+
+                                    <div class="mb-3 col-md-6">
+                                        <label class="form-label" style="margin-top: 2.5%;"></label>
+                                        <select name="status" class="form-control border border-2 p-2 form-select" aria-label="Default select example">
+                                            <option value="active">Active</option>
+                                            <option value="inactive">InActive</option>
+                                        </select>
                                     </div>
                                     
                                 </div>
@@ -57,5 +65,4 @@
             <x-footers.auth></x-footers.auth>
         </div>
     </main>
-
-<!-- </x-layout> -->
+</x-layout>

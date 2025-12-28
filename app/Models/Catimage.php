@@ -23,7 +23,8 @@ class Catimage extends Model
         'icon',
         'image_name',
         'category_id',
-        'path'
+        'path',
+        'status'
     ];
 
     protected static function boot()

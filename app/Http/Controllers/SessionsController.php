@@ -32,7 +32,7 @@ class SessionsController extends Controller
 
         session()->regenerate();
 
-        return redirect('/user-management');
+        return redirect('/category-management');
 
     }
 

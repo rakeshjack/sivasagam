@@ -12,7 +12,9 @@ class Categorie extends Model {
         'uuid',
         'name',
         'fullname',
-        'icon'
+        'icon',
+        'user_id',
+        'status'
     ];
 
     protected static function boot() {

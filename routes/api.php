@@ -18,7 +18,7 @@ use App\Models\Categorie;
 */
 
 Route::get('categories', function() {
-    $categories = Categorie::with('catimages.catChildren')->get();
+    $categories = Categorie::where('status','active')->with('catimages.catChildren')->get();
     return response()->json(['message' => 'devotional lists','categories' =>$categories], 201);
 });
 
