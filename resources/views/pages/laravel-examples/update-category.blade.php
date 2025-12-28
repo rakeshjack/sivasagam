@@ -34,7 +34,10 @@
                                         <label class="form-label">Icon</label>
                                         <input type="file" name="icon" class="form-control border border-2 p-2"><br/>
                                         @if(!empty($categories->icon))
-                                            <img src="{{ config('app.url_dev').'/storage/'.$categories->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                        <!-- PRODUCTION -->
+                                            <img src="{{ config('app.url_dev').'/storage/app/public/'.$categories->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                        <!-- LOCAL 
+                                            <img src="{{ config('app.url_dev').'/storage/'.$categories->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">-->
                                         @endif
                                     </div>
 
@@ -45,9 +48,9 @@
                                             @foreach ($categories->catimages as $image)
                                             <a href="{{ route('view-category-image.view',['id' => $categories->id, 'catImageId' => $image->id]) }}">
                                                 <!-- PRODUCTION -->
-                                                <!-- <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1"> -->
-                                                    <!-- LOCAL -->
-                                                    <img src="{{ config('app.url_dev').'/storage/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                <!-- LOCAL 
+                                                    <img src="{{ config('app.url_dev').'/storage/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">-->
                                             </a>
                                             @endforeach
                                         @else

@@ -55,9 +55,9 @@
                                         <a href="{{ route('view-category-image.view',['id' => $category->id, 'catImageId' => $image?->id]) }}">
                                             @if($catChildren && $catChildren->path != NULL)
                                             <!-- PRODUCTION -->
-                                            <!-- <img src="{{ config('app.url_dev').'/storage/app/public/'.$catChildren->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="Children image"> -->
-                                             <!-- LOCAL -->
-                                            <img src="{{ config('app.url_dev').'/storage/'.$catChildren->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="Children image">
+                                            <img src="{{ config('app.url_dev').'/storage/app/public/'.$catChildren->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="Children image">
+                                             <!-- LOCAL 
+                                            <img src="{{ config('app.url_dev').'/storage/'.$catChildren->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="Children image">-->
                                             @endif
                                         </a>
                                     </div>
@@ -109,10 +109,10 @@
                                                 <div class="d-flex px-2 py-1">
                                                     <div class="d-flex flex-column justify-content-center">
                                                         @if ($child->path != NULL)
-                                                        <!-- PRODUCTION
-                                                        <img src="{{ config('app.url_dev').'/storage/app/public/'.$child->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1"> -->
-                                                        <!-- LOCAL -->
-                                                        <img src="{{ config('app.url_dev').'/storage/'.$child->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                        <!-- PRODUCTION -->
+                                                        <img src="{{ config('app.url_dev').'/storage/app/public/'.$child->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                        <!-- LOCAL 
+                                                        <img src="{{ config('app.url_dev').'/storage/'.$child->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">-->
                                                         @else
                                                         <img src="{{ asset('assets') }}/img/team-2.jpg"
                                                         class="avatar avatar-sm me-3 border-radius-lg" alt="user1">

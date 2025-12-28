@@ -63,9 +63,10 @@
                                                             @foreach ($category->catimages as $image)
                                                             <a href="{{ route('view-category-image.view',['id' => $category->id, 'catImageId' => $image->id]) }}">
                                                                 <!-- PRODUCTION -->
-                                                                <!-- <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1"> -->
-                                                                 <!-- LOCAL -->
+                                                                <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                                 <!-- LOCAL 
                                                                  <img src="{{ config('app.url_dev').'/storage/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                                 -->
                                                             </a>
                                                             @endforeach
                                                     @else
@@ -80,7 +81,11 @@
                                             <td>
                                                 <div class="d-flex flex-column justify-content-center">
                                                     @if(!empty($category->icon))
+                                                        <!-- PRODUCTION -->
+                                                        <img src="{{ config('app.url_dev').'/storage/app/public/'.$category->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                        <!-- LOCAL 
                                                         <img src="{{ config('app.url_dev').'/storage/'.$category->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                        -->
                                                     @endif
                                                     <a href="{{ route('view-category-image.view',['id' => $category->id]) }}">
                                                         <h6 class="mb-0 text-sm">{{$category->name}}</h6>

@@ -56,9 +56,9 @@
                                         <br/>
                                         @if(!empty($image->icon))
                                         <!-- PRODUCTION -->
-                                        <!-- <img src="{{ config('app.url_dev').'/storage/'.$image->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1"> -->
-                                            <!-- LOCAL -->
-                                            <img src="{{ config('app.url_dev').'/storage/'.$image->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                        <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                            <!-- LOCAL 
+                                            <img src="{{ config('app.url_dev').'/storage/'.$image->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">-->
                                         @endif
                                     </div>
                                 
@@ -68,9 +68,9 @@
                                         <a href="{{ route('view-category-image.view',['id' => $category->id, 'catImageId' => $image?->id]) }}">
                                             @if($image && $image->path != NULL)
                                                 <!-- PRODUCTION -->
-                                                <!-- <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="category image"> -->
-                                                <!-- LOCAL -->
-                                                <img src="{{ config('app.url_dev').'/storage/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="category image">
+                                                <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="category image">
+                                                <!-- LOCAL 
+                                                <img src="{{ config('app.url_dev').'/storage/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="category image">-->
                                             @endif
                                         </a>
                                     </div>
@@ -123,9 +123,9 @@
                                                     <div class="d-flex flex-column justify-content-center">
                                                         @if ($image->path != NULL)
                                                         <!-- PRODUCTION -->
-                                                        <!-- <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1"> -->
-                                                        <!-- LOCAL -->
-                                                        <img src="{{ config('app.url_dev').'/storage/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                         <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                        <!-- LOCAL 
+                                                        <img src="{{ config('app.url_dev').'/storage/'.$image->path }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">-->
                                                         @else
                                                         <img src="{{ asset('assets') }}/img/team-2.jpg"
                                                         class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
@@ -137,9 +137,9 @@
                                                 <div class="d-flex flex-column justify-content-center">
                                                     @if ($image->icon != NULL)
                                                         <!-- PRODUCTION -->
-                                                        <!-- <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1"> -->
-                                                        <!-- LOCAL -->
-                                                        <img src="{{ config('app.url_dev').'/storage/'.$image->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                        <img src="{{ config('app.url_dev').'/storage/app/public/'.$image->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
+                                                        <!-- LOCAL 
+                                                        <img src="{{ config('app.url_dev').'/storage/'.$image->icon }}" class="avatar avatar-sm me-3 border-radius-lg" alt="user1">-->
                                                         @else
                                                         <img src="{{ asset('assets') }}/img/team-2.jpg"
                                                         class="avatar avatar-sm me-3 border-radius-lg" alt="user1">
